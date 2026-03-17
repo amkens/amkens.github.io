@@ -1,0 +1,259 @@
+/* ============================= */
+/* GLOBAL PAGE STYLE */
+/* ============================= */
+
+body{
+    margin:0;
+    font-family:"Space Grotesk", sans-serif;
+
+    background:#090000;
+    color:#dcae52;
+}
+
+
+/* ============================= */
+/* PAGE CONTAINER */
+/* ============================= */
+
+.page-container{
+    width:90%;
+    max-width:1200px;
+    margin:0 auto;
+}
+
+/* ============================= */
+/* HERO INTRO */
+/* ============================= */
+
+.studio-hero{
+    height:50vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+
+    border-bottom:1px solid rgba(233, 143, 25, 0.827);
+    margin-bottom:60px;
+}
+
+.studio-hero h1{
+    font-size:72px;
+    font-weight:600;
+    letter-spacing:-1px;
+    margin:0;
+}
+
+.studio-hero p{
+    max-width:300px;
+    margin-top:16px;
+    color:#9b9b9b;
+    line-height:1.6;
+}
+
+/* ============================= */
+/* BACK LINK */
+/* ============================= */
+
+.back-link{
+    display:inline-block;
+    margin-top:40px;
+
+    font-size:20px;
+    text-decoration:none;
+
+    color:#e27246ed;
+
+    transition:all .2s ease;
+}
+
+.back-link:hover{
+    color:#ea70dc;
+}
+
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+.gallery-header{
+    margin-top:60px;
+    margin-bottom:60px;
+    max-width:600px;
+}
+
+.gallery-header h1{
+    font-size:38px;
+    font-weight:600;
+    margin-bottom:12px;
+}
+
+.gallery-header p{
+    font-size:15px;
+    line-height:1.6;
+    color:#a39f9f;
+}
+
+
+/* ============================= */
+/* SCROLL GALLERY */
+/* ============================= */
+
+.scroll-gallery{
+
+    display:flex;
+    gap:28px;
+
+    overflow-x:auto;
+    padding:20px 40px;
+
+    scroll-snap-type:x mandatory;
+
+}
+
+
+/* ============================= */
+/* SCROLLBAR */
+/* ============================= */
+
+.scroll-gallery::-webkit-scrollbar{
+    height:6px;
+}
+
+.scroll-gallery::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.scroll-gallery::-webkit-scrollbar-thumb{
+    background:#ddd;
+    border-radius:15px;
+}
+
+
+/* ============================= */
+/* ART CARD */
+/* ============================= */
+
+.art-card{
+
+    flex:0 0 auto;
+
+    width:370px;
+
+    border-radius:20px;
+    overflow:hidden;
+
+    background:#ffffff;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,0.06);
+
+    transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+
+    scroll-snap-align:center;
+}
+
+
+/* hover effect */
+
+.art-card:hover{
+
+    transform:translateY(-10px) scale(1.02);
+
+    box-shadow:
+    0 20px 60px rgba(234,112,220,0.25);
+}
+
+/* ============================= */
+/* IMAGE */
+/* ============================= */
+
+.art-card img{
+    width:100%;
+    height:auto;
+    display:block;
+    transition:transform .6s ease;
+}
+
+.art-card:hover img{
+    transform:scale(1.05);
+}
+
+
+/* ============================= */
+/* ART INFO */
+/* ============================= */
+
+.art-info{
+    padding:16px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(10px);
+
+    border-top:1px solid rgba(255,255,255,0.08);
+}
+
+.art-info h3{
+    font-size:14px;
+    margin:0;
+}
+
+.art-info p{
+    font-size:12px;
+    margin-top:6px;
+    color:#777;
+}
+
+
+/* ============================= */
+/* FULLSCREEN VIEWER */
+/* ============================= */
+
+.viewer{
+
+    display:none;
+
+    position:fixed;
+    transition:opacity .4s ease;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.92);
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.viewer img{
+
+    max-width:90%;
+    max-height:90%;
+
+    border-radius:8px;
+
+}
+
+.viewer.active{
+    display:flex;
+    opacity:1;
+}
+
+/* ============================= */
+/* REVEAL ANIMATION */
+/* ============================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:all 0.8s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
